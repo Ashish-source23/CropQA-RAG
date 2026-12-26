@@ -1,6 +1,4 @@
-# Base model choice (Member 3, Ashish)
-
-3 Nov 2026 · used by Model B (Karan), Model C (Ashish) and Model D (Prasanta)
+# Base model choice
 
 ## Decision
 
