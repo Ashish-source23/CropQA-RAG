@@ -54,6 +54,25 @@ These findings shaped the design:
 - Set the criteria for the base LLM: instruct models of 1.5B to 3B parameters, judged on long English answers and generation speed on a free T4 GPU.
 - Planned a QLoRA pipeline that saves checkpoints during training and resumes after a disconnect.
 
+#### Base model selection
+
+Models B, C and D all use **`HuggingFaceTB/SmolLM2-1.7B-Instruct`** (Apache-2.0, 8,192-token context). It was chosen from six candidates, each answering the same 200 validation questions zero-shot, with greedy decoding and 4-bit loading on one A100 GPU.
+
+| Model | ROUGE-L | Projected hours for 2,496 answers | Median answer words (reference: 412) | Train rows over 2,048 tokens | Peak VRAM (GB) |
+|---|---|---|---|---|---|
+| **SmolLM2-1.7B-Instruct (selected)** | **0.1594** | **3.42** | 351 | 4.1% | 3.54 |
+| Phi-3.5-mini-instruct (3.8B) | 0.1535 | 6.06 | 460 | 7.0% | 7.26 |
+| Qwen2.5-3B-Instruct | 0.1531 | 5.49 | 481 | 3.7% | 2.46 |
+| Qwen2.5-1.5B-Instruct | 0.1520 | 4.32 | 435 | 3.7% | 1.61 |
+| Llama-3.2-3B-Instruct | 0.1516 | 3.80 | 412 | 3.3% | 3.26 |
+| Granite-3.1-2B-Instruct | 0.1494 | 5.51 | 348 | 7.2% | 2.60 |
+
+- **Why SmolLM2:** it had the highest ROUGE-L and the shortest projected generation time for the 1,496 test and 1,000 unseen questions. It also costs about half as much to train as the 3B models.
+- **Limits of the comparison:** the ROUGE-L gaps are small for a 200-question sample, and the check was zero-shot only, so it does not show which model is best after fine-tuning. These are selection scores, not final results.
+- **Effect on later phases:** Model C truncates training rows at 2,048 tokens. Retrieval prompts for Models B and D must keep the examples, question and answer within the 8,192-token context.
+
+Full details are in [model_choice.md](QnA/reports/model_choice.md).
+
 ### Phase 2: Retrieval baseline (Model A)
 - Compared BM25 with three embedding models on a validation slice taken from the train split.
 - Selected `bge-small-en-v1.5` and saved the choice for reuse by the other models.
