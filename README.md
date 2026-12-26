@@ -98,12 +98,13 @@ Embedding retrieval can miss negation. For example, "NO GROWTH IN POTATO" was ma
 ## Repository structure
 
 ```text
-QnA/QnA/
-├── code/           Notebooks and scripts for data, models, evaluation and inference
-├── splits/         Frozen train and test question IDs
-├── checkpoints/    Fine-tuned checkpoints for Models C and D
-├── preds/          Model answers for the validation, test and unseen sets
-└── reports/        EDA figures, retriever comparison and analysis
+CropQA-RAG/QnA/
+            ├── code/           Notebooks and scripts for data, models, evaluation and inference
+            ├── splits/         Frozen train and test question IDs
+            ├── checkpoints/    Fine-tuned checkpoints for Models C and D
+            ├── preds/          Model answers for the validation, test and unseen sets
+            └── reports/        EDA figures, retriever comparison and analysis
+    ├──Results_QnA.xlsx         Answer to unseen questions
 ```
 
 Main files in `QnA/QnA/code/`:
@@ -117,13 +118,12 @@ Main files in `QnA/QnA/code/`:
 | `modeld_train.py`, `modeld_generate.py` | Model D |
 | `evaluate.py`, `error_analysis.py` | Scoring and error analysis |
 | `Inference_AllModels.ipynb` | Inference notebook |
-| `Make_Submission.ipynb` | Builds the final answer CSV for the unseen queries |
 
 ## Running the notebooks
 
 The workflow was designed for Google Colab with a T4 GPU.
 
-1. Copy the contents of `QnA/QnA/` to `MyDrive/QnA` in Google Drive.
+1. Copy the contents of `CropQA-RAG/QnA/` to `MyDrive/QnA` in Google Drive.
 2. Open a notebook in Colab, select a GPU runtime and mount Drive. The shared project path is `/content/drive/MyDrive/QnA`.
 3. Use the files in `splits/` unchanged so that results stay comparable.
 
