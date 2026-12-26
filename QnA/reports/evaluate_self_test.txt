@@ -1,0 +1,3 @@
+max |ours - bert_score| on one-window texts (P, R, F[, F_rescaled]): 1.8e-07  1.2e-07  1.5e-07  8.9e-07
+full answers (4 windows max): mean F1 chunked 0.8173 vs truncated 0.8087
+SELF-TEST PASSED

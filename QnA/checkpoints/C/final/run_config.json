@@ -1,0 +1,16 @@
+{
+  "base_model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "run": "final",
+  "rows": 13504,
+  "epochs": 2,
+  "lr": 0.0002,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "max_len": 2048,
+  "max_new": 1500,
+  "seed": 42,
+  "system": "You are an agricultural expert. Answer the farmer's question with a detailed, accurate answer.",
+  "repetition_penalty": 1.1,
+  "gen_batch_size": 16,
+  "gen_precision": "fp16"
+}

@@ -1,0 +1,7 @@
+model,split,pred_file,n,rougeL_f,bleu,chrf,bleu_sent_mean,chrf_sent_mean,bertscore_p,bertscore_r,bertscore_f,bertscore_f_rescaled,bertscore_model,pred_md5,scored_at
+A_bm25,test,A_bm25_test.csv,1496,0.185,9.8118,38.3286,6.8161,38.478,0.846,0.8459,0.8458,0.0861,"roberta-large L17, 510-token windows, no truncation",ee4382344c6925638f15790614e83404,2026-10-28 12:36
+A_dense,test,A_dense_test.csv,1496,0.2095,12.9303,40.6882,8.8043,40.6503,0.8521,0.8532,0.8524,0.1255,"roberta-large L17, 510-token windows, no truncation",194450e7c2acd8b3f33b0936d3b9c0b5,2026-10-28 12:47
+B,test,B_test.csv,1496,0.1522,2.7985,29.0236,2.4621,31.9633,0.8465,0.8193,0.8325,0.0075,"roberta-large L17, 510-token windows, no truncation",96efb814b73ef15e92d4b152f949d528,2026-11-04 08:07
+B_rag,test,B_rag_test.csv,1496,0.1717,6.264,29.4426,4.5237,31.3932,0.8545,0.835,0.8442,0.077,"roberta-large L17, 510-token windows, no truncation",bbc2a862fbaef4dff4e72c4e6b798924,2026-11-04 08:18
+C,test,C_test.csv,1496,0.1631,5.6962,30.3835,4.502,32.2752,0.8486,0.838,0.8428,0.0685,"roberta-large L17, 510-token windows, no truncation",83cc9da3d4bf53c4d88d39b8a6e255b3,2026-11-05 06:54
+D,test,D_test.csv,1496,0.1758,6.4082,32.3511,5.2549,34.6169,0.8534,0.8401,0.8463,0.0894,"roberta-large L17, 510-token windows, no truncation",f14416987e40fa63d03af1a45c251b00,2026-11-05 09:10

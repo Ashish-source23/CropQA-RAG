@@ -1,0 +1,23 @@
+{
+  "model": "D",
+  "base_model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "run": "final",
+  "rows": 13504,
+  "epochs": 2,
+  "lr": 0.0002,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "max_len": 3072,
+  "max_new": 1500,
+  "seed": 42,
+  "system": "You are an agricultural expert. Answer the farmer's question with a detailed, accurate answer. Answers to similar earlier questions are given for reference; use them only where they apply.",
+  "k": 2,
+  "ex_tokens": 384,
+  "retriever": "BAAI/bge-small-en-v1.5",
+  "index_rows": 13504,
+  "train_exclude": "own group",
+  "answers_cut": 392,
+  "repetition_penalty": 1.1,
+  "gen_batch_size": 8,
+  "gen_precision": "fp16"
+}

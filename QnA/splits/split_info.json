@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "threshold": 0.75,
+  "method": "char_wb 3-5 gram TF-IDF cosine + identical question/answer grouping; StratifiedGroupKFold(n_splits=10) by question script, fold closest to 10% = test",
+  "checksums": {
+    "training_set_15000.csv": "057a4df57e526479d41c071d9ea4ac78",
+    "unseen_set_1000.csv": "e94b029f4b6b77fffa899291e1647263"
+  },
+  "n_rows_used": 15000,
+  "n_train": 13504,
+  "n_test": 1496,
+  "n_groups": 11671,
+  "max_test_train_similarity": 0.749,
+  "unseen_with_train_near_duplicate": 584
+}

@@ -1,0 +1,117 @@
+models: ['A_bm25', 'A_dense', 'B', 'B_rag']  questions: 1496
+
+## 1. Overall (means of per-question scores)
+         rougeL_f  rougeL_p  rougeL_r  bertscore_f  bs_rescaled    bs_p    bs_r  median_words
+A_bm25     0.1850    0.2071    0.2044       0.8458       0.0861  0.8460  0.8459         418.0
+A_dense    0.2095    0.2309    0.2340       0.8524       0.1255  0.8521  0.8532         425.0
+B          0.1522    0.1841    0.1547       0.8325       0.0075  0.8465  0.8193         347.0
+B_rag      0.1717    0.2443    0.1719       0.8442       0.0770  0.8545  0.8350         274.5
+reference median words: 415
+
+## 2. Paired differences (bootstrap 95% CI over questions, seed 42)
+  B_rag   - B       ROUGE-L         +0.0195  [+0.0159, +0.0230]  B_rag better on 58.1%
+  B_rag   - B       BERTScore resc. +0.0695  [+0.0621, +0.0756]  B_rag better on 73.6%
+  A_dense - B_rag   ROUGE-L         +0.0378  [+0.0318, +0.0441]  A_dense better on 61.9%
+  A_dense - B_rag   BERTScore resc. +0.0485  [+0.0401, +0.0572]  A_dense better on 59.4%
+  A_dense - A_bm25  ROUGE-L         +0.0245  [+0.0183, +0.0305]  A_dense better on 45.9%
+  A_dense - A_bm25  BERTScore resc. +0.0394  [+0.0316, +0.0471]  A_dense better on 49.4%
+  A_dense - B       ROUGE-L         +0.0573  [+0.0508, +0.0641]  A_dense better on 67.4%
+  A_dense - B       BERTScore resc. +0.1180  [+0.1090, +0.1272]  A_dense better on 78.3%
+best model per question (ROUGE-L): {'A_bm25': 508, 'A_dense': 454, 'B_rag': 338, 'B': 196}
+
+## 3. By reference answer length (words)
+ROUGE-L
+           A_bm25  A_dense      B  B_rag    n
+ref_words                                    
+<250        0.169    0.188  0.151  0.181  327
+250-412     0.197    0.216  0.165  0.184  417
+412-916     0.187    0.218  0.151  0.167  606
+>916        0.176    0.205  0.124  0.135  146
+BERTScore rescaled
+           A_bm25  A_dense      B  B_rag
+ref_words                               
+<250        0.041    0.076 -0.012  0.078
+250-412     0.080    0.119  0.012  0.080
+412-916     0.103    0.143  0.013  0.073
+>916        0.137    0.180  0.017  0.081
+
+## 4. By how similar the nearest training question is (A_dense top-1 cosine)
+quartile edges: [0.72, 0.847, 0.879, 0.908, 0.996]
+                    A_bm25  A_dense      B  B_rag
+score                                            
+Q1 (least similar)   0.159    0.165  0.155  0.159
+Q2                   0.180    0.192  0.155  0.166
+Q3                   0.191    0.222  0.148  0.174
+Q4 (most similar)    0.210    0.260  0.151  0.187
+
+## 5. By question type (keyword rules, first match wins)
+                        A_bm25  A_dense      B  B_rag    n
+question                                                  
+cultivation / practice   0.169    0.197  0.154  0.166  332
+other                    0.190    0.204  0.147  0.168  304
+nutrient / fertilizer    0.198    0.223  0.160  0.188  218
+pest / insect            0.191    0.220  0.144  0.171  204
+disease                  0.180    0.222  0.152  0.175  202
+variety / seed           0.188    0.197  0.157  0.166  158
+weed                     0.187    0.214  0.153  0.168   78
+
+## 6. Negation in the question
+negated questions: 29
+             A_bm25  A_dense      B  B_rag
+question                                  
+no negation   0.186    0.211  0.152  0.172
+negation      0.156    0.146  0.146  0.144
+  A_dense: negated test questions whose retrieved question has no negation word: 22/29 (76%)
+  A_bm25: negated test questions whose retrieved question has no negation word: 11/29 (38%)
+  0.176  "I am observing a fungal disease in my mango orchard. I have already applied Mancozeb, but there has been no visible improvement in the condition of th"  ->  A_dense retrieved "How can I manage and control fungal canker diseases in mango trees in Andhra Pradesh?"
+  0.114  "TELL ME BITTER GOURD FRUIT NOT MAKE PROPER SIZE"  ->  A_dense retrieved "What are the primary causes of fruit deformation in ridge gourd, and how can I manage this issue effectively?"
+  0.102  "What alternative measures should a farmer take if urea is not available for the crop?"  ->  A_dense retrieved "What measures should be taken to improve crop growth and correct nitrogen deficiency in wheat even after applying the re"
+  0.132  "How to control Phalaris minor (mandusi/gulli danda) weed in wheat crop when herbicides are not working effectively?"  ->  A_dense retrieved "How can I control Gullidanda (Phalaris minor) in Wheat?"
+  0.150  "Why are pods not forming in green gram (moong)?"  ->  A_dense retrieved "What are the causes of flower drop in Green Gram (Moong) and how can it be managed to ensure better pod formation in Mad"
+  0.209  "How many days should there be no contact with water after weed spraying in paddy fields?"  ->  A_dense retrieved "After applying weedicide in a paddy field, when can water be filled?"
+  0.145  "Why does Makhan grass remain short and fail to grow properly in Rupnagar? Crop: wheat"  ->  A_dense retrieved "How can Khabal grass be controlled in maize in Rupnagar?"
+  0.140  "How to control Makoy (Black Nightshade) and other broad-leaved weeds in wheat that are not controlled by Sulfosulfuron 75% + Metsulfuron Methyl 5% WG?"  ->  A_dense retrieved "What is the recommended dose of Metsulfuron Methyl 20% WP for controlling broadleaf weeds in wheat?"
+
+## 7. Specific facts: numbers (doses, rates, days) in the answers
+  A_bm25  answers with numbers 98%, numbers per answer 15.9, share of its numbers also in the reference 37%
+  A_dense answers with numbers 98%, numbers per answer 17.4, share of its numbers also in the reference 40%
+  B       answers with numbers 98%, numbers per answer 8.6, share of its numbers also in the reference 48%
+  B_rag   answers with numbers 95%, numbers per answer 11.1, share of its numbers also in the reference 45%
+  reference: answers with numbers 98%, numbers per answer 16.3
+
+## 8. B_rag: how much it copies from the retrieved examples
+  8-word phrases of the answer found in the 3 examples: mean 39%, answers with >50% copied 40%
+  numbers in the answer that come from the examples: 92%; from the examples but NOT in the reference: 49%
+  B_rag ROUGE-L by how much it copied:
+         mean  size
+<10%    0.149   406
+10-30%  0.172   244
+30-50%  0.168   243
+>50%    0.188   603
+  test questions whose top example has the identical question text: 0
+
+## 9. Place names: answer mentions the state named in the question
+  questions naming a state: 458 (31%)
+  A_bm25    mentions it: 37%
+  A_dense   mentions it: 47%
+  B         mentions it: 94%
+  B_rag     mentions it: 88%
+  reference mentions it: 62%
+
+## 10. Broken outputs (compared with the human-written references)
+  A_bm25    empty/fallback   0 | repeats itself (<70% distinct 8-word phrases)   0 | ends with "..."   0 | over 1,000 words 124
+  A_dense   empty/fallback   0 | repeats itself (<70% distinct 8-word phrases)   0 | ends with "..."   0 | over 1,000 words 138
+  B         empty/fallback   0 | repeats itself (<70% distinct 8-word phrases)  52 | ends with "..."   0 | over 1,000 words  11
+  B_rag     empty/fallback   0 | repeats itself (<70% distinct 8-word phrases) 268 | ends with "..."  51 | over 1,000 words  76
+  reference empty/fallback   0 | repeats itself (<70% distinct 8-word phrases)   3 | ends with "..."   0 | over 1,000 words 107
+  A_dense ROUGE-L >= 0.9 (training set has the same answer under a different question): 14
+
+## 11. Worst and best questions for B_rag vs A_dense (ROUGE-L)
+  -0.867  A_dense 1.000  B_rag 0.133  What are the most effective methods to protect groundnut crops from damage caused by wild animals in
+  -0.849  A_dense 0.999  B_rag 0.150  How can I grow apples in my place?
+  -0.814  A_dense 0.956  B_rag 0.142  There are white colour spots on my citrus leaves. What may be the reason and how can it be managed?
+  +0.315  A_dense 0.066  B_rag 0.381  What is the toll-free number of Kisan Call Centre?
+  +0.322  A_dense 0.113  B_rag 0.434  What is the recommended spray schedule and treatment for bacterial blight disease in cotton?
+  +0.597  A_dense 0.258  B_rag 0.855  What is the ideal sowing time of Paddy?
+
+  potash example 6a4b32e65be3b513d58640ae: "Urea" in B_rag answer: True, in reference: False; B_rag ROUGE-L 0.194

@@ -1,0 +1,19 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "loading": "4-bit NF4, double quant, float16 compute (modelc_utils.load_model)",
+  "system_prompt": "You are an agricultural expert. Answer the farmer's question with a detailed, accurate answer.",
+  "decoding": "greedy",
+  "seed": 42,
+  "max_new_tokens": 1500,
+  "repetition_penalty": 1.0,
+  "batch_B": 32,
+  "batch_B_rag": 16,
+  "rag": {
+    "retriever": "BAAI/bge-small-en-v1.5",
+    "index": "train split (13,504 rows)",
+    "k": 3,
+    "example_answer_tokens": 400,
+    "similarity_cutoff": null
+  },
+  "gpu": "Tesla T4"
+}
